@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>SushiOki – Japanese Food Restaurant</title>
+  <link rel="icon" href="images/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ======= HEADER ======= -->
+<header id="main-header">
+  <div class="header-inner">
+    <div class="logo-wrap" id="go-home">
+      <img src="images/logo.png" alt="SushiOki Logo" class="header-logo" />
+    </div>
+    <nav class="main-nav">
+      <a href="#" class="nav-link" data-page="home">Ana Səhifə</a>
+      <a href="#" class="nav-link" data-page="menu">Menyu</a>
+      <a href="#" class="nav-link" data-page="gallery">Qalereya</a>
+      <a href="#" class="nav-link" data-page="reservation">Rezervasiya</a>
+      <a href="#" class="nav-link" data-page="vacancies">Vakansiyalar</a>
+      <a href="#" class="nav-link" data-page="faq">FAQ</a>
+    </nav>
+    <div class="header-right">
+      <button class="cart-btn" id="cart-toggle-btn" aria-label="Səbət">
+        <i class="fas fa-shopping-basket"></i>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menyu aç">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile nav -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#" class="nav-link" data-page="home">Ana Səhifə</a>
+    <a href="#" class="nav-link" data-page="menu">Menyu</a>
+    <a href="#" class="nav-link" data-page="gallery">Qalereya</a>
+    <a href="#" class="nav-link" data-page="reservation">Rezervasiya</a>
+    <a href="#" class="nav-link" data-page="vacancies">Vakansiyalar</a>
+    <a href="#" class="nav-link" data-page="faq">FAQ</a>
+  </div>
+</header>
+
+<!-- ======= CART SIDEBAR ======= -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<aside class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-basket"></i> Səbət</h3>
+    <button class="cart-close" id="cart-close"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <p class="cart-empty">Səbət boşdur</p>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total">
+      Cəmi: <span id="cart-total-price">0</span> AZN
+    </div>
+    <button class="order-btn" id="order-btn">
+      <i class="fab fa-whatsapp"></i> Sifariş et
+    </button>
+  </div>
+</aside>
+
+<!-- ======= PAGES ======= -->
+<main id="app">
+
+  <!-- ===== HOME PAGE ===== -->
+  <section class="page active" id="page-home">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <img src="images/logo.png" alt="SushiOki" class="hero-logo" />
+        <h1>Ən dadlı Yapon mətbəxi</h1>
+        <p>Bakıda ən keyfiyyətli sushi təcrübəsi</p>
+        <button class="btn-primary" data-page="menu">Menyuya bax</button>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-tag">Haqqımızda</div>
+        <h2 class="section-title">SushiOki – Yapon Mətbəxinin Ünvanı</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>SushiOki olaraq biz Bakıda ən keyfiyyətli Yapon mətbəxini təqdim etməkdən qürur duyuruq. Hər rolumuz təzə, ekoloji təmiz inqrediyentlərlə hazırlanır.</p>
+            <p>Peşəkar aşpazlarımız Yapon ənənəvi texnikalarını müasir lezzətlərlə birləşdirərək sizə unutulmaz bir dadlanma təcrübəsi yaşadır.</p>
+            <p>2020-ci ildən fəaliyyət göstərən restoranımız müştərilərinin məmnuniyyətini həmişə ön planda tutur.</p>
+            <div class="about-stats">
+              <div class="stat"><span>5+</span><p>İl Təcrübə</p></div>
+              <div class="stat"><span>50+</span><p>Menyu Maddəsi</p></div>
+              <div class="stat"><span>10k+</span><p>Məmnun Müştəri</p></div>
+            </div>
+          </div>
+          <div class="about-img-wrap">
+            <img src="images/storefront.jpg" alt="SushiOki Restaurant" class="about-img" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Working Hours -->
+    <section class="section bg-dark" id="working-hours">
+      <div class="container">
+        <div class="section-tag">İş Saatları</div>
+        <h2 class="section-title">Bizi nə vaxt ziyarət edə bilərsiniz?</h2>
+        <div class="hours-grid">
+          <div class="hours-card">
+            <i class="fas fa-sun"></i>
+            <h4>Bazar ertəsi – Cümə</h4>
+            <p>10:00 – 22:00</p>
+          </div>
+          <div class="hours-card">
+            <i class="fas fa-star"></i>
+            <h4>Şənbə</h4>
+            <p>11:00 – 23:00</p>
+          </div>
+          <div class="hours-card">
+            <i class="fas fa-moon"></i>
+            <h4>Bazar</h4>
+            <p>12:00 – 22:00</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-tag">Əlaqə</div>
+        <h2 class="section-title">Bizimlə Əlaqə Saxlayın</h2>
+        <div class="contact-grid">
+          <a class="contact-card" href="https://wa.me/994559406018" target="_blank" rel="noopener">
+            <div class="contact-icon whatsapp-icon">
+              <i class="fab fa-whatsapp"></i>
+            </div>
+            <div class="contact-info">
+              <h4>WhatsApp</h4>
+              <p>+994 55 940 60 18</p>
+            </div>
+            <i class="fas fa-arrow-right contact-arrow"></i>
+          </a>
+          <a class="contact-card" href="https://www.instagram.com/sushioki.az/" target="_blank" rel="noopener">
+            <div class="contact-icon instagram-icon">
+              <i class="fab fa-instagram"></i>
+            </div>
+            <div class="contact-info">
+              <h4>Instagram</h4>
+              <p>@sushioki.az</p>
+            </div>
+            <i class="fas fa-arrow-right contact-arrow"></i>
+          </a>
+          <a class="contact-card" href="https://www.google.com/maps/place/Bak%C4%B1/@40.3947365,49.6898016,32622m/data=!3m2!1e3!4b1!4m6!3m5!1s0x40307d6bd6211cf9:0x343f6b5e7ae56c6b!8m2!3d40.4092617!4d49.8670924!16zL20vMDFnZjU?entry=ttu&g_ep=EgoyMDI2MDcyOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
+            <div class="contact-icon maps-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-info">
+              <h4>Ünvan</h4>
+              <p>Bakı, Azərbaycan</p>
+            </div>
+            <i class="fas fa-arrow-right contact-arrow"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ===== MENU PAGE ===== -->
+  <section class="page" id="page-menu">
+    <div class="page-header">
+      <button class="back-btn" data-page="home"><i class="fas fa-arrow-left"></i> Geri</button>
+      <h2>Menyu</h2>
+    </div>
+    <div class="container menu-container">
+      <!-- Category tabs -->
+      <div class="cat-tabs" id="cat-tabs">
+        <button class="cat-tab active" data-cat="rolls">Rolls</button>
+        <button class="cat-tab" data-cat="luxury">Luxury Rolls</button>
+        <button class="cat-tab" data-cat="hot">Hot Rolls</button>
+        <button class="cat-tab" data-cat="maki">Maki Rolls</button>
+        <button class="cat-tab" data-cat="baked">Baked Rolls</button>
+        <button class="cat-tab" data-cat="sets">Sets</button>
+        <button class="cat-tab" data-cat="nigiri">Nigiri</button>
+      </div>
+
+      <!-- Products grid -->
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY PAGE ===== -->
+  <section class="page" id="page-gallery">
+    <div class="page-header">
+      <button class="back-btn" data-page="home"><i class="fas fa-arrow-left"></i> Geri</button>
+      <h2>Qalereya</h2>
+    </div>
+    <div class="container">
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="images/storefront.jpg" alt="SushiOki Restoran" loading="lazy" />
+          <div class="gallery-overlay"><span>Restoranımız</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/sushi-plate.jpg" alt="Sushi Pley" loading="lazy" />
+          <div class="gallery-overlay"><span>Premium Rolls</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/storefront.jpg" alt="SushiOki Giriş" loading="lazy" />
+          <div class="gallery-overlay"><span>Giriş</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/sushi-plate.jpg" alt="Sushi Dəsti" loading="lazy" />
+          <div class="gallery-overlay"><span>Xüsusi Set</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/storefront.jpg" alt="Restoran İnteryeri" loading="lazy" />
+          <div class="gallery-overlay"><span>İnteryerımiz</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/sushi-plate.jpg" alt="Sushi Lezzetleri" loading="lazy" />
+          <div class="gallery-overlay"><span>Lezzetli Seçimlər</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESERVATION PAGE ===== -->
+  <section class="page" id="page-reservation">
+    <div class="page-header">
+      <button class="back-btn" data-page="home"><i class="fas fa-arrow-left"></i> Geri</button>
+      <h2>Rezervasiya</h2>
+    </div>
+    <div class="container">
+      <div class="reservation-wrap">
+        <div class="reservation-info">
+          <h3>Masanızı rezerv edin</h3>
+          <p>Xüsusi anlarınızı bizimlə keçirin. Rezervasiya üçün formu doldurun, sizinlə əlaqə saxlayacağıq.</p>
+          <div class="res-features">
+            <div class="res-feature"><i class="fas fa-check-circle"></i><span>Pulsuz rezervasiya</span></div>
+            <div class="res-feature"><i class="fas fa-check-circle"></i><span>24 saat əvvəl ləğv mümkündür</span></div>
+            <div class="res-feature"><i class="fas fa-check-circle"></i><span>Xüsusi tədbirlər üçün özel menyu</span></div>
+          </div>
+        </div>
+        <form class="reservation-form" id="reservation-form">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Ad Soyad</label>
+            <input type="text" id="res-name" placeholder="Adınızı daxil edin" required />
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-phone"></i> Telefon Nömrəsi</label>
+            <input type="tel" id="res-phone" placeholder="+994 XX XXX XX XX" required />
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-users"></i> Nəfər sayı</label>
+            <select id="res-guests">
+              <option value="1">1 nəfər</option>
+              <option value="2">2 nəfər</option>
+              <option value="3">3 nəfər</option>
+              <option value="4">4 nəfər</option>
+              <option value="5">5 nəfər</option>
+              <option value="6+">6+ nəfər</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-calendar"></i> Tarix</label>
+            <input type="date" id="res-date" required />
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-clock"></i> Saat</label>
+            <select id="res-time">
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="12:00">12:00</option>
+              <option value="13:00">13:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+              <option value="17:00">17:00</option>
+              <option value="18:00">18:00</option>
+              <option value="19:00">19:00</option>
+              <option value="20:00">20:00</option>
+              <option value="21:00">21:00</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-comment"></i> Qeyd (İstəyə bağlı)</label>
+            <textarea id="res-note" placeholder="Xüsusi istəkləriniz..." rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="fab fa-whatsapp"></i> WhatsApp ilə Rezerv et
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ PAGE ===== -->
+  <section class="page" id="page-faq">
+    <div class="page-header">
+      <button class="back-btn" data-page="home"><i class="fas fa-arrow-left"></i> Geri</button>
+      <h2>Tez-tez Verilən Suallar</h2>
+    </div>
+    <div class="container">
+      <div class="faq-list" id="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            Çatdırılma xidmətiniz var mı?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Bəli, Bakı daxilindəki bütün ünvanlara çatdırılma xidmətimiz mövcuddur. Minimum sifariş məbləği 15 AZN-dir. Çatdırılma müddəti 30-60 dəqiqə arasında dəyişir.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Rezervasiyanı necə etmək olar?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Rezervasiya bölməmizdən formu doldurub WhatsApp üzərindən bizə göndərə bilərsiniz. Həmçinin birbaşa +994 55 940 60 18 nömrəsinə zəng və ya mesaj edə bilərsiniz.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Vegetarian seçimləriniz var mı?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Bəli! Menyumuzda vegetarian dostlar üçün xüsusi hazırlanmış rollər mövcuddur. Avokado, xiyar, krem pendir əsaslı rollərımiz çox bəyənilir.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Sifarişimi necə ləğv edə bilərəm?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Sifarişi hazırlanmağa başlamazdan əvvəl WhatsApp üzərindən ləğv edə bilərsiniz. Hazırlanmağa başladıqdan sonra sifarişin ləğvi mümkün deyil.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Ödəniş üsullarınız nələrdir?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Nağd ödəniş, bank kartı (Visa, Mastercard) və bank köçürməsi qəbul edirik. Online sifarişlər üçün çatdırılmada ödəniş imkanı mövcuddur.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Sushi təzə hazırlanırmı?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Bütün məhsullarımız hər gün təzə hazırlanır. Yalnız ən keyfiyyətli, təzə inqrediyentlər istifadə edirik. Həlledici balic, avokado, qırmızı kürü hamısı günlük gətirilir.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Uşaqlar üçün menyu var mı?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Bəli, uşaqlar üçün sadə inqrediyentlərdən ibarət xüsusi rollərımiz mövcuddur. Aşpazımız uşaqların zövqünə uyğun xüsusi kombinasiyalar hazırlaya bilər.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Hədiyyə sertifikatı var mı?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Bəli! SushiOki hədiyyə sertifikatları mövcuddur. Sevdiklərinizə özünəməxsus bir hədiyyə vermək üçün bizimlə WhatsApp üzərindən əlaqə saxlayın.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VACANCIES PAGE ===== -->
+  <section class="page" id="page-vacancies">
+    <div class="page-header">
+      <button class="back-btn" data-page="home"><i class="fas fa-arrow-left"></i> Geri</button>
+      <h2>Vakansiyalar</h2>
+    </div>
+    <div class="container">
+      <p class="vacancies-intro">SushiOki ailəsinə qoşulmaq istəyirsiniz? Açıq vakansiyalarımıza baxın!</p>
+      <div class="vacancies-grid" id="vacancies-grid"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== PRODUCT MODAL ===== -->
+<div class="modal-overlay" id="product-modal-overlay">
+  <div class="modal-card" id="product-modal">
+    <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+    <div class="modal-img-wrap">
+      <img id="modal-img" src="" alt="" />
+    </div>
+    <div class="modal-body">
+      <span class="modal-cat" id="modal-cat"></span>
+      <h3 id="modal-name"></h3>
+      <p id="modal-desc"></p>
+      <div class="modal-details" id="modal-details"></div>
+      <div class="modal-price-row">
+        <span class="modal-price" id="modal-price"></span>
+        <button class="btn-add-cart" id="modal-add-cart">
+          <i class="fas fa-plus"></i> Səbətə əlavə et
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VACANCY MODAL ===== -->
+<div class="modal-overlay" id="vacancy-modal-overlay">
+  <div class="modal-card vacancy-modal-card" id="vacancy-modal">
+    <button class="modal-close" id="vacancy-modal-close"><i class="fas fa-times"></i></button>
+    <div class="vacancy-modal-body" id="vacancy-modal-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
